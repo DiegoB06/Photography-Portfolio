@@ -55,7 +55,6 @@ lightbox.addEventListener('click', (e) => {
     closeLightbox();
   }
 });
-
 // Keyboard support (Escape, Left Arrow, Right Arrow)
 document.addEventListener('keydown', (e) => {
   if (!lightbox.classList.contains('active')) return;
