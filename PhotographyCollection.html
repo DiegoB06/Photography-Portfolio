@@ -6,13 +6,12 @@
 <title>Home | Student Portfolio</title>
 <!-- Link to External CSS -->
 <link rel="stylesheet" href="css/photostyle.css">
-	<script src="js/script.js" defer></script>
+	<script src="js/photogallery.js" defer></script>
 </head>
 <body>
  
     <header>
 <h1>Diego Balderaz</h1>
-		<button id="theme-btn" class="btn-toggle">🌙 Dark Mode</button>
 </header>
  
     <nav>
@@ -72,6 +71,19 @@
 	</div>
   </div>
 </main>
+	
+	<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close gallery">&times;</button>
+  <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous photo">&#10094;</button>
+  
+  <div class="lightbox-content">
+    <img id="lightbox-img" src="" alt="">
+    <h3 id="lightbox-caption"></h3>
+    <p id="lightbox-counter"></p>
+  </div>
+  
+  <button class="lightbox-next" id="lightbox-next" aria-label="Next photo">&#10095;</button>
+</div>
  
     <footer>
 <p>&copy; 2026 Diego Balderaz. All Rights Reserved.</p>
