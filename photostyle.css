@@ -145,3 +145,39 @@ footer {
     padding: 20px 0;
     margin-top: 40px;          /* Pushes footer away from main content */
 }
+
+
+.btn-toggle, .hamburger-btn {
+	background-color: blueviolet;
+	color: #ffffff;
+	border: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 14px;
+	transition: background-color 0.3s ease;
+}
+
+.btn-toggle:hover, .hamburger-btn:hover {
+	background-color: #555555;
+}
+
+.hamburger-btn {
+	display: none;
+	margin: 10px auto;
+}
+
+body.dark-theme {
+	background-color: #121212;
+	color: #f4f4f4;
+}
+
+body.dark-theme .container {
+	background-color: #373737;
+	color: #ffffff;
+	box-shadow: 0 2px 10px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-theme footer {
+	background-color: #000000;
+}
