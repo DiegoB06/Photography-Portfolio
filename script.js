@@ -1,97 +1,65 @@
-// JavaScript Document
-console.log("Javascript is successfully connected to the HTML document!");
+// Interactive Photo Gallery
+const cards = document.querySelectorAll('.card-grid > div');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxCounter = document.getElementById('lightbox-counter');
+const closeBtn = document.getElementById('lightbox-close');
+const prevBtn = document.getElementById('lightbox-prev');
+const nextBtn = document.getElementById('lightbox-next');
 
-const siteTitle = "My Design Portfolio";
-let projectCount = 5;
+let currentIndex = 0;
 
-console.log ("Site Title:", siteTitle);
-console.log ("Current Project Count:", projectCount);
-
-const mainHeading = document.querySelector("h1");
-console.log("Selected Heading Element:", mainHeading);
-
-mainHeading.style.color = "white";
-mainHeading.style.cursor = "pointer";
-
-mainHeading.textContent += " â˜¢ï¸ ";
-
-mainHeading.addEventListener("click", function() {
-	mainHeading.style.color = "lime";
-	console.log("Heading was clicked! Interactivity unlocked.");
+// Build gallery data directly from your HTML cards
+const galleryItems = Array.from(cards).map(card => {
+  const img = card.querySelector('img');
+  const title = card.querySelector('h3');
+  return {
+    src: img.getAttribute('src'),
+    alt: img.getAttribute('alt') || '',
+    title: title ? title.textContent : ''
+  };
 });
 
-const menuBtn = document.querySelector("#menu-btn");
-const navList = document.querySelector("#nav-list");
-
-menuBtn.addEventListener("click", function() {
-	navList.classList.toggle("show-nav");
-	console.log("Mobile navigation menu toggled!");
-});
-
-const themeBtn = document.querySelector("#theme-btn");
-const bodyElement = document.body;
-
-themeBtn.addEventListener("click", function() {
-	bodyElement.classList.toggle("dark-theme");
-	
-	if (bodyElement.classList.contains("dark-theme")) {
-		themeBtn.textContent = "â˜€ï¸ Light Mode";
-		console.log("Dark Mode Activated!");
-	} else {
-		themeBtn.textContent = "ðŸŒ™ Dark Mode";
-		console.log("Light Mode Activated");
-	}
-});
-
-const myProjects = [
-	{
-		title: "E-Commerce Web Store",
-		category: "web",
-		descriptions: "Responsive shopping platform built with HTML, CSS, and JS.",
-		image: "https://via.placeholder.com/300x200"},
-	
-	{
-		title: "Brand Identity Design",
-		category: "graphics",
-		descriptions: "Responsive shopping platform built with HTML, CSS, and JS.",
-		image: "https://via.placeholder.com/300x200"
-	}
-];
-
-const gridContainer = document.querySelector("#project-grid");
-
-function displayProjects(projectList) {
-	let cardsHTML = "";
-	
-	projectList.forEach(function(project) {
-		cardsHTML += `
-			<div class="project-card">
-				<img src="${project.image}" alt="${project.title}">
-				<h3>${project.title}</h3>
-				<span class="tag">${project.category.toUpperCase()}</span>
-				<p>${project.description}</p>
-			</div>
-		`;
-	});
-	gridContainer.innerHTML = cardsHTML;
+function showPhoto(index) {
+  currentIndex = (index + galleryItems.length) % galleryItems.length;
+  const item = galleryItems[currentIndex];
+  lightboxImg.src = item.src;
+  lightboxImg.alt = item.alt;
+  lightboxCaption.textContent = item.title;
+  lightboxCounter.textContent = `${currentIndex + 1} of ${galleryItems.length}`;
 }
 
-const webOnly = myProjects.filter(function(project) {
-	return project.category === "web";
+function openLightbox(index) {
+  showPhoto(index);
+  lightbox.classList.add('active');
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('active');
+}
+
+// Open lightbox when clicking any card
+cards.forEach((card, index) => {
+  card.addEventListener('click', () => openLightbox(index));
 });
 
-console.log(webOnly);
-const filterButtons = document.querySelectorAll(".filter-btn");
+// Navigation controls
+closeBtn.addEventListener('click', closeLightbox);
+prevBtn.addEventListener('click', () => showPhoto(currentIndex - 1));
+nextBtn.addEventListener('click', () => showPhoto(currentIndex + 1));
 
-	filterButtons.forEach(button => {
-	button.addEventListener("click", function(e) {
-		const categoryTag = e.target.dataset.category;
-		
-		if (categoryTag === "all") {
-			displayProjects(myProjects);
-		} else {
-			const filteredProjects = myProjects.filter(p => p.category === categoryTag);
-			displayProjects(filteredProjects);
-		}
-	});
+// Close when clicking outside the image
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+// Keyboard support (Escape, Left Arrow, Right Arrow)
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+  if (e.key === 'ArrowRight') showPhoto(currentIndex + 1);
 });
