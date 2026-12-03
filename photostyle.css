@@ -1,0 +1,147 @@
+/* --- Global Body Styles --- */
+/* Sets base page colors, default text font, line spacing, and removes default browser margins */
+body {
+    background-color: lavenderblush;  /* Light gray background for contrast */
+    color: #000000;            /* Dark text color for readability */
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;          /* Adds breathing room between lines of text */
+    margin: 0;                 /* Removes default page margin */
+    padding: 0;
+}
+ 
+/* --- Header Section --- */
+/* Centers the main name/title and adds vertical space around it */
+header {
+    background-color: royalblue;
+    text-align: center;
+    padding: 20px 0;
+	color: floralwhite;
+}
+ 
+/* --- Layout Container --- */
+/* Centers main page content in a clean, framed box with auto margins */
+.container {
+    width: 80%;               /* Spans 80% of screen width */
+    margin: 20px auto;        /* 'auto' left/right margins center the container */
+    background-color: #A2FF9B;
+    padding: 30px;            /* Inner spacing inside the white box */
+    border: 1px solid #0034FF;   /* Light gray outer line */
+    border-radius: 25px;	/* Slightly rounds the box corners */
+	box-shadow: 24px 24px rgba(0,0,0,0.1)
+}
+ 
+/* --- Navigation Bar Wrapper --- */
+/* Formats the purple background bar, removes list bullet points, and centers the items */
+.main-nav {
+    list-style-type: none;     /* Removes bullet points */
+    margin: 0;
+    padding: 0;
+    background-color: crimson;
+    overflow: hidden;
+    border-bottom: 3px solid gold; /* Gold bottom border highlight */
+    text-align: center;        /* Centers inline-block list items */
+}
+ 
+/* --- Navigation Items --- */
+/* Keeps navigation links side-by-side in a horizontal row */
+.main-nav li {
+    display: inline-block;     /* Sits list items side-by-side */
+}
+ 
+/* --- Navigation Links --- */
+/* Converts links into clickable blocks with padding, custom color, and hover transition */
+.main-nav li a {
+    display: block;
+    color: antiquewhite;
+    text-align: center;
+    padding: 14px 20px;       /* Clickable hit area size */
+    text-decoration: none;     /* Removes standard link underline */
+    transition: 0.4s;          /* Smooth hover transition speed */
+}
+
+.card-grid{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: center;
+	margin-top: 25px;
+}
+ 
+.card{
+	background-color: #FFFFFF;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	width: 300px;
+	overflow: hidden;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+	transform: translateY(-6px);
+	box-shadow:   10px 10px rgba(0, 0, 0, 0.2);
+	border-color: blue;
+}
+
+.blue-flower img {
+	width: 300px;
+	height: 200px;
+	object-fit: contain;
+}
+
+.fashion img {
+	width: 300px;
+	height: 200px;
+	object-fit: contain;
+}
+
+.river img {
+	width: 300px;
+	height: 200px;
+	object-fit: contain;
+}
+
+.backyard img {
+	width: 300px;
+	height: 200px;
+	object-fit: fill;
+}
+
+.bee img {
+	width: 300px;
+	height: 200px;
+	object-fit: contain;
+}
+
+.wooded-path img {
+	width: 300px;
+	height: 200px;
+	object-fit: contain;
+}
+
+.card-body {
+	padding: 10px;
+}
+
+.card-body h3 {
+	text-align: center;
+	margin-top: 0;
+	color: #333333;
+	text-decoration: underline;
+}
+/* --- Navigation Hover Effect --- */
+/* Changes link color and background when the user hovers over a link */
+.main-nav li a:hover {
+    background-color: #020039;
+    color: lightskyblue;            /* Gold text color on hover */
+}
+ 
+/* --- Footer Section --- */
+/* Styles the bottom dark bar with centered white copyright text */
+footer {
+    background-color: #020039;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;          /* Pushes footer away from main content */
+}
